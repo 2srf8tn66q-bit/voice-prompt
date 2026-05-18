@@ -1,38 +1,73 @@
-# VoicePrompt
+# React + TypeScript + Vite
 
-语音转文字，再交给 AI 润色，输出完整的 Prompt。
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## 功能
+Currently, two official plugins are available:
 
-- 🎙️ **语音输入** — 点击按钮开始录音，再次点击停止，自动将语音转为文字
-- ✨ **AI 润色** — 将识别出的口语化文字交给大模型（Kimi / 智谱），自动润色为结构清晰、表达完整的 Prompt
-- 📋 **一键复制** — 润色结果支持一键复制到剪贴板
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## 技术栈
+## React Compiler
 
-- **前端框架**: React 19 + TypeScript
-- **构建工具**: Vite
-- **样式方案**: Tailwind CSS 4
-- **状态管理**: Zustand
-- **AI 接口**: Kimi API、智谱 API（通过 Vite 代理转发）
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## 本地运行
+## Expanding the ESLint configuration
 
-```bash
-# 安装依赖
-npm install
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-# 启动开发服务器
-npm run dev
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
-# 构建生产版本
-npm run build
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
+
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 ```
 
-> 注意：需要自行配置 AI 服务的 API Key，相关代理配置见 `vite.config.ts`。
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
-## 工作流程
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
 
-```
-语音录入 → 语音转文字 → AI 润色 → 输出完整 Prompt → 复制使用
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 ```
